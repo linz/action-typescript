@@ -13,6 +13,10 @@ inputs:
     description: 'Which version of NodeJS to use'
     required:  false
     default: "24.x"
+  check-latest:
+    description: 'Check for the latest available Node.js version matching node-version instead of using the version cached on the runner'
+    required: false
+    default: "false"
 runs:
   using: "composite"
   steps:
@@ -24,6 +28,7 @@ runs:
       uses: actions/setup-node@v5
       with:
         node-version: ${{ inputs.node-version }}
+        check-latest: ${{ inputs.check-latest }}
         registry-url: ${{ inputs.registry-url }}
         cache: ${{ inputs.package-manager }}
 
